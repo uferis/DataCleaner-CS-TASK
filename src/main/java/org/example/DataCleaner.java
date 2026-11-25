@@ -184,17 +184,39 @@ public class DataCleaner {
 
     // ---------- Helpers ----------
     public void sort(double[] x) {
-        // TODO: bubble sort, ascending
+        double temporary;
+        boolean swapped;
+        for (int i = 0; i < x.length - 1 ; i++) {
+            swapped = false; // Resets the flag
+            for (int j = 0; j < x.length - 1 - i; j++) {
+                if (x[j] > x[j+1]) {
+
+                    // swapping the elements
+                    temporary = x[j];
+                    x[j] = x[j+1];
+                    x[j+1] = temporary;
+                    swapped = true;
+                }
+            }
+            // if no two elements were ever swapped,
+            // it means that the list is in order and
+            // there's no need to go through it again
+            if (!swapped){
+                break;
+            }
+        }
     }
 
     public double medianOfRange(double[] sorted, int start, int end) {
-        // TODO
-        return 0;
+        // Median of a slice from the sorted array. Will be used for outliers
+        int avg = (start + end)/2;
+
+        return sorted[avg];
     }
 
     // ---------- Task 4: outliers ----------
     public void capOutliers(double[] x) {
-        // TODO
+
     }
 
     // ---------- Task 5: missing data ----------
