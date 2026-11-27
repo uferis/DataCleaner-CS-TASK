@@ -26,10 +26,6 @@ public class Main {
         String[][] rows = cleaner.removeDuplicates(raw);
         System.out.println("Rows: " + raw.length + " -> " + rows.length);
 
-        for (String[] row: rows){
-            System.out.println(Arrays.toString(row));
-        }
-
         // 2-3. Formats, units, incorrect values (name is NOT copied: irrelevant)
         int n = rows.length;
         String[] id = new String[n];
